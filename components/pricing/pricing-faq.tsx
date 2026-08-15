@@ -10,33 +10,33 @@ import { HeaderSection } from "../shared/header-section";
 const pricingFaqData = [
   {
     id: "item-1",
-    question: "What is the cost of the free plan?",
+    question: "How does the engagement exchange work?",
     answer:
-      "Our free plan is completely free, with no monthly or annual charges. It's a great way to get started and explore our basic features.",
+      "You support other members by giving likes, earn credits for that engagement, and use your credits to request engagement on your own posts.",
   },
   {
     id: "item-2",
-    question: "How much does the Basic Monthly plan cost?",
+    question: "How much do the paid plans cost?",
     answer:
-      "The Basic Monthly plan is priced at $15 per month. It provides access to our core features and is billed on a monthly basis.",
+      "Growth is €19.99 per month with a cap of 1,000 likes received. Pro is €49.99 per month with a cap of 5,000 likes received.",
   },
   {
     id: "item-3",
-    question: "What is the price of the Pro Monthly plan?",
+    question: "Does signing in automate activity on LinkedIn?",
     answer:
-      "The Pro Monthly plan is available for $25 per month. It offers advanced features and is billed on a monthly basis for added flexibility.",
+      "No. LinkedIn is used only for official OpenID Connect sign-in. LikedIn does not scrape LinkedIn, take over sessions, or automatically like posts through unofficial APIs.",
   },
   {
     id: "item-4",
-    question: "Do you offer any annual subscription plans?",
+    question: "How is payment handled?",
     answer:
-      "Yes, we offer annual subscription plans for even more savings. The Basic Annual plan is $144 per year, and the Pro Annual plan is $300 per year.",
+      "Paid subscriptions are billed monthly through Stripe Checkout. You can manage an active subscription from the billing page.",
   },
   {
     id: "item-5",
-    question: "Is there a trial period for the paid plans?",
+    question: "Can I use LikedIn for free?",
     answer:
-      "We offer a 14-day free trial for both the Pro Monthly and Pro Annual plans. It's a great way to experience all the features before committing to a paid subscription.",
+      "Yes. The free plan includes access to the community exchange with a standard monthly engagement cap.",
   },
 ];
 
@@ -46,9 +46,7 @@ export function PricingFaq() {
       <HeaderSection
         label="FAQ"
         title="Frequently Asked Questions"
-        subtitle="Explore our comprehensive FAQ to find quick answers to common
-          inquiries. If you need further assistance, don't hesitate to
-          contact us for personalized help."
+        subtitle="Answers about engagement, subscriptions, and LinkedIn sign-in."
       />
 
       <Accordion type="single" collapsible className="my-12 w-full">

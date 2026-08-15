@@ -1,24 +1,29 @@
-import Link from "next/link"
+import { Suspense } from "react";
+import Link from "next/link";
 
-import { cn } from "@/lib/utils"
-import { buttonVariants } from "@/components/ui/button"
-import { Icons } from "@/components/shared/icons"
-import { UserAuthForm } from "@/components/forms/user-auth-form"
-import { Suspense } from "react"
+import { env } from "@/env.mjs";
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
+import { UserAuthForm } from "@/components/forms/user-auth-form";
+import { Icons } from "@/components/shared/icons";
 
 export const metadata = {
   title: "Create an account",
   description: "Create an account to get started.",
-}
+};
 
 export default function RegisterPage() {
+  const linkedinEnabled = Boolean(
+    env.AUTH_LINKEDIN_ID && env.AUTH_LINKEDIN_SECRET,
+  );
+
   return (
     <div className="container grid h-screen w-screen flex-col items-center justify-center lg:max-w-none lg:grid-cols-2 lg:px-0">
       <Link
         href="/login"
         className={cn(
           buttonVariants({ variant: "ghost" }),
-          "absolute right-4 top-4 md:right-8 md:top-8"
+          "absolute right-4 top-4 md:right-8 md:top-8",
         )}
       >
         Login
@@ -36,7 +41,7 @@ export default function RegisterPage() {
             </p>
           </div>
           <Suspense>
-            <UserAuthForm type="register" />
+            <UserAuthForm type="register" linkedinEnabled={linkedinEnabled} />
           </Suspense>
           <p className="px-8 text-center text-sm text-muted-foreground">
             By clicking continue, you agree to our{" "}
@@ -58,5 +63,5 @@ export default function RegisterPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }

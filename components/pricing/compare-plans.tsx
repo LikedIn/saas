@@ -22,8 +22,8 @@ export function ComparePlans() {
     <MaxWidthWrapper>
       <HeaderSection
         label="Plans"
-        title="Compare Our Plans"
-        subtitle="Find the perfect plan tailored for your business needs!"
+        title="Compare engagement caps"
+        subtitle="Every plan uses the same community exchange. Paid plans increase how much engagement you can receive each month."
       />
 
       <div className="my-10 overflow-x-scroll max-lg:mx-[-0.8rem] md:overflow-x-visible">

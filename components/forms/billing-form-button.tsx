@@ -10,33 +10,29 @@ import { Icons } from "@/components/shared/icons";
 interface BillingFormButtonProps {
   offer: SubscriptionPlan;
   subscriptionPlan: UserSubscriptionPlan;
-  year: boolean;
 }
 
 export function BillingFormButton({
-  year,
   offer,
   subscriptionPlan,
 }: BillingFormButtonProps) {
   let [isPending, startTransition] = useTransition();
-  const generateUserStripeSession = generateUserStripe.bind(
-    null,
-    offer.stripeIds[year ? "yearly" : "monthly"],
-  );
+  const priceId = offer.stripeIds.monthly;
+  const generateUserStripeSession = generateUserStripe.bind(null, priceId);
 
   const stripeSessionAction = () =>
     startTransition(async () => await generateUserStripeSession());
 
   const userOffer =
-    subscriptionPlan.stripePriceId ===
-    offer.stripeIds[year ? "yearly" : "monthly"];
+    Boolean(priceId) && subscriptionPlan.stripePriceId === priceId;
+  const checkoutUnavailable = !subscriptionPlan.isPaid && !priceId;
 
   return (
     <Button
       variant={userOffer ? "default" : "outline"}
       rounded="full"
       className="w-full"
-      disabled={isPending}
+      disabled={isPending || checkoutUnavailable}
       onClick={stripeSessionAction}
     >
       {isPending ? (
@@ -44,7 +40,13 @@ export function BillingFormButton({
           <Icons.spinner className="mr-2 size-4 animate-spin" /> Loading...
         </>
       ) : (
-        <>{userOffer ? "Manage Subscription" : "Upgrade"}</>
+        <>
+          {subscriptionPlan.isPaid || userOffer
+            ? "Manage subscription"
+            : checkoutUnavailable
+              ? "Checkout unavailable"
+              : `Choose ${offer.title}`}
+        </>
       )}
     </Button>
   );

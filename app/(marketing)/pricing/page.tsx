@@ -9,8 +9,9 @@ import { PricingCards } from "@/components/pricing/pricing-cards";
 import { PricingFaq } from "@/components/pricing/pricing-faq";
 
 export const metadata = constructMetadata({
-  title: "Pricing – SaaS Starter",
-  description: "Explore our subscription plans.",
+  title: "Pricing – LikedIn",
+  description:
+    "Compare LikedIn's free engagement exchange with Growth and Pro monthly plans.",
 });
 
 export default async function PricingPage() {

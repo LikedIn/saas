@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 
+import { env } from "@/env.mjs";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { UserAuthForm } from "@/components/forms/user-auth-form";
@@ -9,10 +10,14 @@ import { Icons } from "@/components/shared/icons";
 
 export const metadata: Metadata = {
   title: "Login",
-  description: "Login to your account",
+  description: "Sign in to exchange LinkedIn engagement with the community.",
 };
 
 export default function LoginPage() {
+  const linkedinEnabled = Boolean(
+    env.AUTH_LINKEDIN_ID && env.AUTH_LINKEDIN_SECRET,
+  );
+
   return (
     <div className="container flex h-screen w-screen flex-col items-center justify-center">
       <Link
@@ -38,7 +43,7 @@ export default function LoginPage() {
           </p>
         </div>
         <Suspense>
-          <UserAuthForm />
+          <UserAuthForm linkedinEnabled={linkedinEnabled} />
         </Suspense>
         <p className="px-8 text-center text-sm text-muted-foreground">
           <Link
@@ -47,6 +52,17 @@ export default function LoginPage() {
           >
             Don&apos;t have an account? Sign Up
           </Link>
+        </p>
+        <p className="px-8 text-center text-xs text-muted-foreground">
+          By continuing, you agree to our{" "}
+          <Link href="/terms" className="underline underline-offset-4">
+            Terms
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" className="underline underline-offset-4">
+            Privacy Policy
+          </Link>
+          .
         </p>
       </div>
     </div>
