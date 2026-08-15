@@ -60,12 +60,38 @@ cp .env.example .env.local
 pnpm run dev
 ```
 
+### Production authentication and billing
+
+LinkedIn sign-in uses the official Auth.js LinkedIn OpenID Connect provider.
+Create an app in the [LinkedIn Developer Portal](https://www.linkedin.com/developers/apps/),
+enable **Sign In with LinkedIn using OpenID Connect**, and request only
+`openid profile email`. Add these authorized redirect URLs:
+
+- Production: `https://app.likedin.shop/api/auth/callback/linkedin`
+- Local development: `http://localhost:3000/api/auth/callback/linkedin`
+
+Set `AUTH_LINKEDIN_ID` and `AUTH_LINKEDIN_SECRET` in Vercel. The provider and
+button remain hidden when either value is absent.
+
+For paid plans, create two monthly recurring EUR prices in Stripe and set their
+`price_...` IDs in Vercel:
+
+- `NEXT_PUBLIC_STRIPE_GROWTH_MONTHLY_PRICE_ID` — Growth, €19.99/month
+- `NEXT_PUBLIC_STRIPE_PRO_MONTHLY_PRICE_ID` — Pro, €49.99/month
+
+Also set `STRIPE_API_KEY` and `STRIPE_WEBHOOK_SECRET`, and configure the Stripe
+webhook endpoint as `https://app.likedin.shop/api/webhooks/stripe`. The
+marketing site should link paid calls to action to
+`https://app.likedin.shop/pricing`; sign-in returns users to pricing before
+checkout.
+
 > [!NOTE]  
 > I use [npm-check-updates](https://www.npmjs.com/package/npm-check-updates) package for update this project.
 >
 > Use this command for update your project: `ncu -i --format group`
 
 ## Roadmap
+
 - [ ] Upgrade eslint to v9
 - [ ] Add resend for success subscriptions
 

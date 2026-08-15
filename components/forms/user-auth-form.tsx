@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "next-auth/react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import * as z from "zod";
 
 import { cn } from "@/lib/utils";
@@ -12,16 +13,21 @@ import { userAuthSchema } from "@/lib/validations/auth";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
 import { Icons } from "@/components/shared/icons";
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {
+  linkedinEnabled?: boolean;
   type?: string;
 }
 
 type FormData = z.infer<typeof userAuthSchema>;
 
-export function UserAuthForm({ className, type, ...props }: UserAuthFormProps) {
+export function UserAuthForm({
+  className,
+  linkedinEnabled = false,
+  type,
+  ...props
+}: UserAuthFormProps) {
   const {
     register,
     handleSubmit,
@@ -30,8 +36,11 @@ export function UserAuthForm({ className, type, ...props }: UserAuthFormProps) {
     resolver: zodResolver(userAuthSchema),
   });
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
-  const [isGoogleLoading, setIsGoogleLoading] = React.useState<boolean>(false);
+  const [loadingProvider, setLoadingProvider] = React.useState<string | null>(
+    null,
+  );
   const searchParams = useSearchParams();
+  const callbackUrl = searchParams?.get("from") || "/dashboard";
 
   async function onSubmit(data: FormData) {
     setIsLoading(true);
@@ -39,14 +48,14 @@ export function UserAuthForm({ className, type, ...props }: UserAuthFormProps) {
     const signInResult = await signIn("resend", {
       email: data.email.toLowerCase(),
       redirect: false,
-      callbackUrl: searchParams?.get("from") || "/dashboard",
+      callbackUrl,
     });
 
     setIsLoading(false);
 
     if (!signInResult?.ok) {
       return toast.error("Something went wrong.", {
-        description: "Your sign in request failed. Please try again."
+        description: "Your sign in request failed. Please try again.",
       });
     }
 
@@ -70,7 +79,7 @@ export function UserAuthForm({ className, type, ...props }: UserAuthFormProps) {
               autoCapitalize="none"
               autoComplete="email"
               autoCorrect="off"
-              disabled={isLoading || isGoogleLoading}
+              disabled={isLoading || loadingProvider !== null}
               {...register("email")}
             />
             {errors?.email && (
@@ -79,7 +88,10 @@ export function UserAuthForm({ className, type, ...props }: UserAuthFormProps) {
               </p>
             )}
           </div>
-          <button className={cn(buttonVariants())} disabled={isLoading}>
+          <button
+            className={cn(buttonVariants())}
+            disabled={isLoading || loadingProvider !== null}
+          >
             {isLoading && (
               <Icons.spinner className="mr-2 size-4 animate-spin" />
             )}
@@ -101,18 +113,36 @@ export function UserAuthForm({ className, type, ...props }: UserAuthFormProps) {
         type="button"
         className={cn(buttonVariants({ variant: "outline" }))}
         onClick={() => {
-          setIsGoogleLoading(true);
-          signIn("google");
+          setLoadingProvider("google");
+          signIn("google", { callbackUrl });
         }}
-        disabled={isLoading || isGoogleLoading}
+        disabled={isLoading || loadingProvider !== null}
       >
-        {isGoogleLoading ? (
+        {loadingProvider === "google" ? (
           <Icons.spinner className="mr-2 size-4 animate-spin" />
         ) : (
           <Icons.google className="mr-2 size-4" />
         )}{" "}
-        Google
+        Sign in with Google
       </button>
+      {linkedinEnabled ? (
+        <button
+          type="button"
+          className={cn(buttonVariants({ variant: "outline" }))}
+          onClick={() => {
+            setLoadingProvider("linkedin");
+            signIn("linkedin", { callbackUrl });
+          }}
+          disabled={isLoading || loadingProvider !== null}
+        >
+          {loadingProvider === "linkedin" ? (
+            <Icons.spinner className="mr-2 size-4 animate-spin" />
+          ) : (
+            <Icons.linkedin className="mr-2 size-4" />
+          )}{" "}
+          Sign in with LinkedIn
+        </button>
+      ) : null}
     </div>
   );
 }
